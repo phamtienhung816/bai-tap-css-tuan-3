@@ -1,0 +1,11 @@
+@using _31241025521_PhamTienHung.Extension
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>@ViewData["Title"] · Mộc Bản</title><link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/><link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/></head>
+<body><header class="mast"><div class="wrap bar"><a class="brand" asp-controller="Shop" asp-action="Index"><span class="mark">M</span> Mộc Bản</a>
+<nav><a asp-controller="Shop" asp-action="Index">Cửa hàng</a>
+@if(User.IsInRole("Admin")) {<a asp-controller="Products" asp-action="Index">Sản phẩm</a><a asp-controller="Categories" asp-action="Index">Thể loại</a>}
+@if(User.Identity?.IsAuthenticated==true){<form method="post" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="/"><button class="plain">Đăng xuất</button></form>}else{<a asp-area="Identity" asp-page="/Account/Login">Đăng nhập</a>}
+<a class="bag" asp-controller="Shop" asp-action="Cart">Giỏ hàng <b>@Context.Session.ReadCart().Values.Sum()</b></a></nav></div></header>
+<main class="wrap page">@if(TempData["Notice"] is string notice){<p class="notice">@notice</p>}@RenderBody()</main>
+<footer><div class="wrap foot"><strong>Mộc Bản</strong><span>31241025521 – Phạm Tiến Hưng</span></div></footer>
+<script src="~/lib/jquery/dist/jquery.min.js"></script><script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>@await RenderSectionAsync("Scripts",required:false)</body></html>

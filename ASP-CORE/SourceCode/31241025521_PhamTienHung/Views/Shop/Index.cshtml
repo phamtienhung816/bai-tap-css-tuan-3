@@ -1,0 +1,6 @@
+@model List<Product>
+@{ViewData["Title"]="Cửa hàng văn phòng phẩm"; int? selected=ViewBag.Selected;}
+<section class="hero"><div><span class="over">VĂN PHÒNG PHẨM MỘC BẢN</span><h1>Góc viết<br/><em>mỗi ngày.</em></h1><p>Sổ giấy, bút viết và những món đồ nhỏ cho bàn làm việc.</p><a class="lightbtn" href="#san-pham">Xem sản phẩm</a></div><img src="/images/reu.jpg" alt="Sổ A5 bìa vải xanh rêu với nhành lá ép kim"/></section>
+<section id="san-pham" class="collection"><div class="headingrow"><h2>Bộ sưu tập</h2><span>@Model.Count sản phẩm</span></div>
+<nav class="chips" aria-label="Lọc thể loại"><a class="@(selected==null?"active":"")" href="/#san-pham">Tất cả</a>@foreach(Category c in ViewBag.Categories){<a class="@(selected==c.Id?"active":"")" href="/?category=@c.Id#san-pham">@c.Name</a>}</nav>
+<div class="cards">@foreach(var p in Model){<article><a asp-action="Details" asp-route-id="@p.Id"><img src="@p.PicturePath" alt="@p.Name"/></a><div class="cardbody"><span class="over ink">@p.Category.Name</span><h3><a asp-action="Details" asp-route-id="@p.Id">@p.Name</a></h3><div class="cardfoot"><strong>@Money.Format(p.Price)</strong><form asp-action="Add" asp-route-id="@p.Id" method="post"><button class="smallbtn">Thêm vào giỏ</button></form></div></div></article>}</div></section>

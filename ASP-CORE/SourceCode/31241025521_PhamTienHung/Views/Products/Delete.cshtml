@@ -1,0 +1,2 @@
+@model Product
+@{ViewData["Title"]="Xóa sản phẩm";}<h1>Xóa sản phẩm</h1><form class="paper fields" method="post" asp-action="Delete" asp-route-id="@Model.Id"><p>Bạn muốn xóa <strong>@Model.Name</strong>?</p><button>Xác nhận xóa</button><a asp-action="Index">Quay lại</a></form>

@@ -1,0 +1,8 @@
+**/bin/
+**/obj/
+**/.vs/
+**/publish/
+**/appsettings.Production.json
+**/*.user
+**/*.db
+**/wwwroot/images/uploads/

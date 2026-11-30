@@ -1,0 +1,7 @@
+@model Product
+@{ViewData["Title"]=Model.Id==0?"Thêm sản phẩm":"Chỉnh sửa sản phẩm";}<a class="backlink" asp-action="Index">‹ Quản lý sản phẩm</a><h1>@ViewData["Title"]</h1>
+<form asp-action="Save" asp-route-id="@Model.Id" class="paper fields" method="post" enctype="multipart/form-data"><div asp-validation-summary="ModelOnly"></div>
+<div class="formgrid"><div><label asp-for="Name"></label><input asp-for="Name"/><span asp-validation-for="Name"></span></div><div><label asp-for="CategoryId"></label><select asp-for="CategoryId" asp-items="ViewBag.Types"><option value="">Chọn thể loại</option></select><span asp-validation-for="CategoryId"></span></div></div>
+<label asp-for="Description"></label><textarea asp-for="Description" rows="2"></textarea><span asp-validation-for="Description"></span>
+<div class="formgrid"><div><label asp-for="Price"></label><input asp-for="Price" type="number" min="5000" step="1"/><span asp-validation-for="Price"></span></div><div><label asp-for="ReleaseDate"></label><input asp-for="ReleaseDate"/><span asp-validation-for="ReleaseDate"></span></div><div><label asp-for="Rating"></label><input asp-for="Rating" min="1" max="5"/><span asp-validation-for="Rating"></span></div></div>
+<label asp-for="PictureUpload"></label><input asp-for="PictureUpload" type="file" accept="image/jpeg,image/png"/><span asp-validation-for="PictureUpload"></span><small>JPG hoặc PNG, tối đa 2 MB.</small><button>Lưu sản phẩm</button></form>

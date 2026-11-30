@@ -1,0 +1,2 @@
+@model Category
+@{ViewData["Title"]=Model.Id==0?"Thêm thể loại":"Chỉnh sửa thể loại";}<a class="backlink" asp-action="Index">‹ Quản lý thể loại</a><h1>@ViewData["Title"]</h1><form class="paper fields" asp-action="Save" asp-route-id="@Model.Id" method="post"><label asp-for="Name"></label><input asp-for="Name"/><span asp-validation-for="Name"></span><button>Lưu thể loại</button></form>

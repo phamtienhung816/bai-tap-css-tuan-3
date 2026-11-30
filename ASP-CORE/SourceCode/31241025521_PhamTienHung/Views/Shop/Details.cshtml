@@ -1,0 +1,3 @@
+@model Product
+@{ViewData["Title"]=Model.Name;}
+<a class="backlink" href="/#san-pham">‹ Bộ sưu tập</a><div class="detail"><img src="@Model.PicturePath" alt="@Model.Name"/><section class="paper"><span class="over ink">@Model.Category.Name</span><h1>@Model.Name</h1><p class="price">@Money.Format(Model.Price)</p><p>@Model.Description</p><p class="muted">Đánh giá @Model.Rating/5 · Mở bán @Model.ReleaseDate.ToString("dd/MM/yyyy")</p><form asp-action="Add" asp-route-id="@Model.Id" method="post"><button>Thêm vào giỏ</button></form></section></div>

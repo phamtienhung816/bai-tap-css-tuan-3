@@ -1,0 +1,5 @@
+@model ShippingDetail
+@{ViewData["Title"]="Thanh toán";List<CartRow> rows=ViewBag.Rows;}
+<a class="backlink" asp-action="Cart">‹ Giỏ hàng</a><h1>Thanh toán</h1><div class="cartlayout"><form class="paper fields" asp-action="Checkout" method="post"><h2>Thông tin giao hàng</h2><input type="hidden" name="key" value="@ViewBag.Key"/>
+@foreach(var field in new[]{"Name","Email","Phone","Address"}){<div>@Html.Label(field) @Html.TextBox(field,null,new { @class="form-control",required="required",type=field=="Email"?"email":field=="Phone"?"tel":"text" }) @Html.ValidationMessage(field)</div>}
+<p class="muted">Thanh toán khi nhận hàng.</p><button>Xác nhận đặt hàng</button></form><aside class="paper"><h2>Đơn hàng của bạn</h2>@foreach(var r in rows){<p>@r.Product.Name × @r.Quantity<br/><strong>@Money.Format(r.Subtotal)</strong></p>}<hr/><p class="price">@Money.Format(rows.Sum(r=>r.Subtotal))</p></aside></div>
