@@ -23,3 +23,7 @@ Mặc định ứng dụng kết nối SQL Server tại localhost bằng Windows
 
 ## Triển khai
 Chạy `dotnet publish -c Release -o ../publish /p:UseAppHost=false`. Tải và giải nén nội dung publish ở thư mục gốc website IIS. Đặt riêng cấu hình SQL Server cho môi trường Production trên hosting. Kiểm tra trang chủ tải đủ danh mục. Không đưa cấu hình thật vào Git.
+
+
+## Báo cáo và thư kiểm thử
+Báo cáo có 37 hình theo mẫu BTCN. Ở môi trường Development, đặt Mail__User và Mail__PickupDirectory để ghi thư xác nhận .eml ra một thư mục riêng. Khi kiểm tra Gmail thật, bỏ Mail__PickupDirectory và cấu hình Mail__AppPassword trong môi trường chạy. Website dùng phông Be Vietnam Pro, giấy phép nằm trong wwwroot/fonts.
